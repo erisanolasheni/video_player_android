@@ -141,7 +141,13 @@ public class VideoPlayerPlugin implements FlutterPlugin, AndroidVideoPlayerApi {
                             videoAsset,
                             options);
         } else {
-            // If version is api version higher then 29 then use TextureVideoPlayer
+            // Compatibility patch for Android 10 and below.
+            // Devices running Android 10 and below do not support the new
+            // TextureRegistry.SurfaceProducer API, so we need to use the old
+            // TextureRegistry.SurfaceTextureEntry API.
+            // This is a temporary solution until we can remove support for
+            // Android 10 and below.
+
             if (Build.VERSION.SDK_INT <= API_LEVELS.API_29) {
                 TextureRegistry.SurfaceTextureEntry handle
                         = flutterState.textureRegistry.createSurfaceTexture();
